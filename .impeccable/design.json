@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T13:05:15.801+08:00",
+  "title": "Design System: Honeypot Lab",
+  "extensions": {
+    "colorMeta": {
+      "carrier-navy": {
+        "role": "primary",
+        "displayName": "Carrier Navy",
+        "canonical": "#17314d",
+        "tonalRamp": ["#0d1b2a", "#13263a", "#17314d", "#294765", "#45627d", "#667f95", "#90a5b4", "#c1cdd5"]
+      },
+      "navy-hover": {
+        "role": "interactive",
+        "displayName": "Navy Hover",
+        "canonical": "#25496c",
+        "tonalRamp": ["#10283d", "#193956", "#25496c", "#3b607f", "#5a7892", "#7f98aa", "#aabac6", "#d3dde3"]
+      },
+      "signal-red": {
+        "role": "primary accent",
+        "displayName": "Signal Red",
+        "canonical": "#b9342b",
+        "tonalRamp": ["#50130f", "#761c16", "#991f19", "#b9342b", "#c85d54", "#da8982", "#edbab5", "#f7dedb"]
+      },
+      "crisp-paper": {
+        "role": "canvas",
+        "displayName": "Crisp Paper",
+        "canonical": "#f5f7f8",
+        "tonalRamp": ["#92999d", "#abb2b5", "#c1c7ca", "#d2d7da", "#e1e5e7", "#eaedef", "#f1f3f4", "#f9fafb"]
+      },
+      "ink": {
+        "role": "text",
+        "displayName": "Ink",
+        "canonical": "#192838",
+        "tonalRamp": ["#080d12", "#101923", "#192838", "#304354", "#506272", "#748393", "#a1adb5", "#d5dbdf"]
+      },
+      "muted": {
+        "role": "secondary text",
+        "displayName": "Muted Slate",
+        "canonical": "#465564",
+        "tonalRamp": ["#1e2730", "#303d48", "#465564", "#62717f", "#82909b", "#a3adb5", "#c6ccd1", "#e5e8ea"]
+      },
+      "rule": {
+        "role": "divider",
+        "displayName": "Rule",
+        "canonical": "#d5dfe3",
+        "tonalRamp": ["#59656a", "#718086", "#8d9a9e", "#aab4b7", "#c0cacd", "#d0d8da", "#e3e8ea", "#f3f5f6"]
+      },
+      "carbon-purple": {
+        "role": "serial",
+        "displayName": "Carbon Purple",
+        "canonical": "#72516d",
+        "tonalRamp": ["#291e29", "#442f42", "#5b4357", "#72516d", "#8b6d86", "#a78fA2", "#c5b4c2", "#e6dde4"]
+      },
+      "rail-paper": {
+        "role": "navigation",
+        "displayName": "Rail Paper",
+        "canonical": "#e7ecef",
+        "tonalRamp": ["#667075", "#7f898d", "#99a2a5", "#b1b9bc", "#c5cccf", "#d7dcde", "#e9edef", "#f6f7f8"]
+      },
+      "white-stock": {
+        "role": "surface",
+        "displayName": "White Stock",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#5e6265", "#7d8183", "#999d9f", "#b5b8ba", "#ccd0d2", "#dde0e1", "#edefee", "#ffffff"]
+      },
+      "reviewed-green": {
+        "role": "reviewed status",
+        "displayName": "Reviewed Green",
+        "canonical": "#315a49",
+        "tonalRamp": ["#10241d", "#1e402f", "#315a49", "#4c7765", "#719687", "#9ab6aa", "#c2d2ca", "#e4ebe7"]
+      },
+      "focus-ochre": {
+        "role": "focus",
+        "displayName": "Focus Ochre",
+        "canonical": "#9a6f36",
+        "tonalRamp": ["#3e2a14", "#60451f", "#7d5929", "#9a6f36", "#b58d54", "#caaa7d", "#dfcba9", "#f2eadc"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Barlow Condensed page titles and masthead identity."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section and detail headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Compact timeline event titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "System UI prose, table values, and event metadata."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase table headings and compact status labels."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      { "name": "wide", "value": "1151px" },
+      { "name": "tablet", "value": "1150px" },
+      { "name": "mobile", "value": "760px" },
+      { "name": "narrow-mobile", "value": "430px" }
+    ],
+    "focusRing": {
+      "value": "3px solid #9a6f36",
+      "offset": "3px",
+      "purpose": "High-contrast keyboard focus indication for controls and links."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Square navy action control for search and compact triage actions.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Search</button>",
+      "css": ".ds-btn-primary { min-height: 42px; padding: 9px 17px; border: 1px solid #17314d; border-radius: 0; background: #17314d; color: #ffffff; font: inherit; cursor: pointer; } .ds-btn-primary:hover { background: #25496c; } .ds-btn-primary:focus-visible { outline: 3px solid #9a6f36; outline-offset: 3px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Square native search field for ID, time, IP, user, event, or command.",
+      "html": "<input class=\"ds-input-search\" type=\"search\" placeholder=\"ID, time, IP, user, event, or command\">",
+      "css": ".ds-input-search { width: 330px; min-height: 42px; padding: 9px 11px; border: 1px solid #9da8ae; border-radius: 0; background: #ffffff; color: #192838; font: inherit; } .ds-input-search:focus-visible { outline: 3px solid #9a6f36; outline-offset: 3px; }"
+    },
+    {
+      "name": "New Status",
+      "kind": "chip",
+      "refersTo": "status-new",
+      "description": "Explicit new review state.",
+      "html": "<span class=\"ds-status-new\">NEW</span>",
+      "css": ".ds-status-new { display: inline-block; padding: 3px 7px; border: 1px solid #b9342b; border-radius: 0; background: #ffffff; color: #b9342b; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }"
+    },
+    {
+      "name": "Reviewed Status",
+      "kind": "chip",
+      "refersTo": "status-reviewed",
+      "description": "Explicit reviewed state.",
+      "html": "<span class=\"ds-status-reviewed\">REVIEWED</span>",
+      "css": ".ds-status-reviewed { display: inline-block; padding: 3px 7px; border: 1px solid #315a49; border-radius: 0; background: #ffffff; color: #315a49; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }"
+    },
+    {
+      "name": "Session Detail Card",
+      "kind": "card",
+      "refersTo": "card-detail",
+      "description": "Flat white detail surface for one selected lab session and its timeline.",
+      "html": "<section class=\"ds-detail-card\"><div class=\"ds-detail-heading\"><h2>Session <span>LAB-7F2A</span></h2><span class=\"ds-status-new\">NEW</span></div><p>Simulated session · test client 192.168.56.1</p><button class=\"ds-btn-primary\" type=\"button\">Mark reviewed</button></section>",
+      "css": ".ds-detail-card { max-width: 520px; padding: 20px; border: 1px solid #c6d0d5; border-radius: 0; background: #ffffff; color: #192838; } .ds-detail-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; } .ds-detail-heading h2 { margin: 0; font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 18px; } .ds-detail-heading h2 span { color: #72516d; } .ds-detail-card p { color: #465564; font-size: 13px; } .ds-status-new { display: inline-block; padding: 3px 7px; border: 1px solid #b9342b; color: #b9342b; font-size: 12px; font-weight: 700; } .ds-btn-primary { min-height: 36px; margin-top: 4px; padding: 7px 12px; border: 1px solid #17314d; border-radius: 0; background: #17314d; color: #ffffff; font: inherit; cursor: pointer; } .ds-btn-primary:focus-visible { outline: 3px solid #9a6f36; outline-offset: 3px; }"
+    },
+    {
+      "name": "Primary Navigation",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Desktop fixed rail item and mobile inline navigation.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Primary\"><a class=\"ds-nav-active\" href=\"#\" aria-current=\"page\">Lab sessions</a></nav>",
+      "css": ".ds-rail { width: 210px; padding: 25px 18px; background: #e7ecef; } .ds-nav-active { display: block; padding: 11px 12px; border: 1px solid #bec9ce; background: #f5f7f8; color: #24374a; font-weight: 600; text-decoration: none; } .ds-nav-active:focus-visible { outline: 3px solid #9a6f36; outline-offset: 3px; }"
+    },
+    {
+      "name": "Session Table",
+      "kind": "table",
+      "refersTo": null,
+      "description": "Compact desktop/mobile session index with the carbon-purple serial treatment.",
+      "html": "<table class=\"ds-session-table\"><thead><tr><th>Session</th><th>Started (UTC)</th><th>Review</th></tr></thead><tbody><tr aria-current=\"true\"><td><a href=\"#\">LAB-7F2A</a></td><td>2026-07-01 10:00:00.000 UTC</td><td><span class=\"ds-status-new\">NEW</span></td></tr></tbody></table>",
+      "css": ".ds-session-table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 13px; } .ds-session-table th, .ds-session-table td { padding: 12px 10px; border-bottom: 1px solid #d5dfe3; text-align: left; } .ds-session-table th { color: #53606b; font-size: 12px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; } .ds-session-table tbody tr[aria-current=\"true\"] { background: #eaf0f2; } .ds-session-table a { color: #72516d; font-weight: 700; } .ds-status-new { display: inline-block; padding: 3px 7px; border: 1px solid #b9342b; color: #b9342b; font-size: 12px; font-weight: 700; }"
+    },
+    {
+      "name": "Timeline Event",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "One ordered interaction event with a carbon-purple UTC timestamp.",
+      "html": "<ol class=\"ds-timeline\"><li class=\"ds-event\"><time>2026-07-01 10:00:00.000 UTC</time><div><h3>Connection opened</h3><p>cowrie.session.connect · 192.168.56.1</p></div></li></ol>",
+      "css": ".ds-timeline { margin: 0; padding: 0; list-style: none; } .ds-event { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 12px; padding: 13px 0; border-top: 1px solid #dbe1e4; } .ds-event time { color: #72516d; font-size: 12px; } .ds-event h3 { margin: 0 0 4px; font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 14px; } .ds-event p { margin: 0; color: #465564; font-size: 12px; overflow-wrap: anywhere; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Jet-age Ticket Wallet",
+    "overview": "The interface is a familiar analyst workspace translated through a crisp mid-century carrier vernacular. Carrier navy establishes the framing, crisp white stock separates working surfaces, and restrained signal-red accents mark unreviewed triage states. System UI keeps input and table behavior legible and native; Barlow Condensed supplies the only display voice.\n\nThe product remains an operating dashboard, not a travel poster or an incident console. Density is deliberate: desktop uses a persistent session table beside the selected detail, while mobile puts the active detail and timeline first and retains search, filters, and the session list.",
+    "keyCharacteristics": [
+      "Carrier navy masthead and primary controls",
+      "Carbon-purple serial treatment for session IDs and event timestamps",
+      "Red-bordered review status text and explicit simulation boundary",
+      "Flat paper surfaces with hairline rules instead of decorative elevation",
+      "Barlow Condensed only for brand and heading roles"
+    ],
+    "rules": [
+      {
+        "name": "The Serial Rule",
+        "body": "Session IDs and event times use carbon purple and tabular numerals; they identify a journey, not severity.",
+        "section": "colors"
+      },
+      {
+        "name": "The Boundary Rule",
+        "body": "The header always distinguishes activity as `SIMULATED · HOST-ONLY`; no page treatment may imply external attack evidence.",
+        "section": "colors"
+      },
+      {
+        "name": "The Native Reading Rule",
+        "body": "Long metadata, commands, search, and table values use system UI; decorative condensed type is reserved for brand and headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Drift Numeral Rule",
+        "body": "Keep tabular numerals enabled globally so timestamps and serial-like identifiers align.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Stock Rule",
+        "body": "Selected state is conveyed by `eaf0f2` tonal fill and a table-row current marker, not by lift or shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Ticket-Wallet Rule",
+        "body": "Favor flat white stock, square cuts, and hairline divisions; avoid pills, thick cards, soft radii, and ornamental geometry.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep session detail and ordered events beside or immediately before the session list according to viewport.",
+      "Do make the simulation boundary visible in every first viewport.",
+      "Do use carbon purple only for serial-like identifiers and time columns.",
+      "Do show review state as explicit text rather than relying on color alone.",
+      "Do preserve native form controls and familiar table/search/filter behavior."
+    ],
+    "donts": [
+      "Don't use ornamental travel emblems, large route graphics, or ticket silhouettes.",
+      "Don't replace system UI reading text with Barlow Condensed.",
+      "Don't introduce shadows, soft corners, gradients, or decorative elevation.",
+      "Don't present locally generated lab sessions as real alerts or external attack evidence.",
+      "Don't hide or de-emphasize the host-only/simulated boundary."
+    ]
+  }
+}

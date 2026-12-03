@@ -1,0 +1,2 @@
+# Cowrie-only simulated identity; the wildcard password is never a host account.
+root:x:*

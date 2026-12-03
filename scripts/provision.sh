@@ -19,7 +19,8 @@ if ! id dashboard >/dev/null 2>&1; then
 fi
 
 install -d -m 0750 -o cowrie -g cowrie "$COWRIE_SOURCE"
-install -d -m 0750 -o dashboard -g dashboard /opt/dashboard
+install -d -m 0750 -o dashboard -g dashboard \
+  /opt/dashboard /opt/dashboard/data /opt/dashboard/incoming
 
 sudo -u cowrie git clone --quiet --depth 1 --branch v2.9.8 \
   https://github.com/cowrie/cowrie.git "$COWRIE_SOURCE"
@@ -34,7 +35,17 @@ git -C "$COWRIE_SOURCE" apply --unidiff-zero /vagrant/patches/cowrie-v2.9.8.patc
 sudo -u cowrie python3 -m venv /opt/cowrie/venv
 sudo -u cowrie /opt/cowrie/venv/bin/pip install --editable "$COWRIE_SOURCE"
 
+sudo -u dashboard python3 -m venv /opt/dashboard/venv
+sudo -u dashboard /opt/dashboard/venv/bin/pip install \
+  --disable-pip-version-check --requirement /vagrant/requirements.txt
+install -m 0644 /vagrant/app.py /opt/dashboard/app.py
+install -d -m 0750 -o dashboard -g dashboard /opt/dashboard/honeypot_dashboard
+cp -a /vagrant/honeypot_dashboard/. /opt/dashboard/honeypot_dashboard/
+install -m 0644 /vagrant/systemd/dashboard.service \
+  /etc/systemd/system/dashboard.service
+
 install -m 0644 /vagrant/config/cowrie.cfg "$COWRIE_SOURCE/etc/cowrie.cfg"
+install -m 0644 /vagrant/config/userdb.txt "$COWRIE_SOURCE/etc/userdb.txt"
 install -m 0644 /vagrant/systemd/cowrie.service /etc/systemd/system/cowrie.service
 chown -R root:root "$COWRIE_SOURCE" /opt/cowrie/venv
 install -d -m 0750 -o cowrie -g cowrie \
@@ -43,7 +54,7 @@ install -d -m 0750 -o cowrie -g cowrie \
   "$COWRIE_SOURCE/var/run"
 chown -R cowrie:cowrie "$COWRIE_SOURCE/var"
 
-sudo -u dashboard -H bash -lc 'printf "Analyst dashboard runtime directory\n" > /opt/dashboard/README'
+chown -R dashboard:dashboard /opt/dashboard
 
 ufw default deny incoming
 ufw default deny outgoing
@@ -56,6 +67,7 @@ ufw --force enable
 
 systemctl daemon-reload
 systemctl enable --now cowrie.service
+systemctl enable --now dashboard.service
 
 for attempt in $(seq 1 30); do
   if ss -ltnH | grep -q '192.168.56.10:2222'; then

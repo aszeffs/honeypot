@@ -57,7 +57,30 @@ The verifier checks that:
 - the host can reach management SSH port `22`, Cowrie port `2222`, and dashboard port `8080`;
 - VirtualBox has no NAT, bridged, NAT Network, or port-forwarding rule.
 
-The Cowrie sensor is available at `192.168.56.10:2222`; port `22` is reserved for local Vagrant management. Port `8080` is reserved for the future analyst dashboard. Any other listener should be considered a configuration defect.
+The Cowrie sensor is available at `192.168.56.10:2222`; port `22` is reserved for local Vagrant management. Port `8080` serves the dashboard to the Windows host. Any other listener should be considered a configuration defect.
+
+## Generate and review one synthetic session
+
+The dashboard service starts as the unprivileged `dashboard` user and binds only to `192.168.56.10:8080`. Open `http://192.168.56.10:8080/` in the Windows host browser. The service uses SQLite under `/opt/dashboard/data`; no browser or database service runs on a public interface.
+
+Install the local test client's dependency on Windows, then generate one controlled SSH session:
+
+```powershell
+py -m pip install -r requirements-client.txt
+py scripts\run_lab_client.py
+```
+
+The test client uses a generated synthetic password and Cowrie's emulated `root` identity; neither is an Ubuntu account or a real credential. It submits `whoami` to the emulated shell when simulated authentication succeeds.
+
+Import the closed Cowrie log from the VM:
+
+```powershell
+vagrant ssh -c "sudo bash /vagrant/scripts/import_cowrie_log.sh"
+```
+
+The importer stops Cowrie briefly so it can move the closed JSON log safely, restarts the sensor, and imports the batch into SQLite in one transaction. It selects only event type, UTC timestamp, session ID, the host-only test-client IP, attempted username, and command input where present. The raw batch is deleted only after a successful commit; a failed import leaves it in `/opt/dashboard/incoming` for recovery. Passwords and unrelated Cowrie fields are never inserted into SQLite.
+
+The dashboard refreshes locally every seven seconds. Search accepts session IDs, source IPs, attempted usernames, event types, and command inputs. Select a session to read its ordered timeline, then mark it `new` or `reviewed`.
 
 Run the sentinel-password test again at any time:
 

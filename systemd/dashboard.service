@@ -1,0 +1,22 @@
+[Unit]
+Description=Host-only honeypot analyst dashboard
+After=network-online.target cowrie.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dashboard
+Group=dashboard
+WorkingDirectory=/opt/dashboard
+Environment=HONEYPOT_DB_PATH=/opt/dashboard/data/lab.sqlite3
+ExecStart=/opt/dashboard/venv/bin/waitress-serve --listen=192.168.56.10:8080 app:app
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/dashboard/data
+
+[Install]
+WantedBy=multi-user.target
